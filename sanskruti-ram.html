@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanskruti Ram — Verified Internship — bputnotes.in</title>
+
+<meta property="og:title" content="Sanskruti Ram — Verified Content Intern at bputnotes.in">
+<meta property="og:description" content="Internship record confirmed for 22 June 2026 – 19 July 2026. bputnotes.in provides free academic content to college students.">
+<meta property="og:type" content="profile">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+        min-height: 100%;
+        font-family: 'Inter', system-ui, sans-serif;
+        background: #ffffff;
+        color: #0f172a;
+    }
+
+    /* ── FLOATING VISIT BUTTON ── */
+    .fab-visit{
+        position:fixed; bottom:24px; right:24px; z-index:40;
+        width:56px; height:56px; border-radius:50%;
+        background:#4f46e5; display:flex; align-items:center; justify-content:center;
+        box-shadow:0 10px 25px -5px rgba(79,70,229,.45), 0 8px 10px -6px rgba(0,0,0,.1);
+        text-decoration:none; overflow:hidden;
+        transition: width .25s cubic-bezier(0.16,1,0.3,1), background .15s, transform .15s, box-shadow .15s;
+    }
+    .fab-visit svg{ width:20px; height:20px; flex-shrink:0; color:#fff; }
+    .fab-visit .fab-label{
+        color:#fff; font-size:.8rem; font-weight:700; white-space:nowrap;
+        max-width:0; opacity:0; overflow:hidden;
+        transition: max-width .25s cubic-bezier(0.16,1,0.3,1), opacity .2s, margin-left .25s;
+    }
+    .fab-visit:hover{
+        background:#4338ca; transform:translateY(-2px);
+        box-shadow:0 14px 30px -6px rgba(79,70,229,.55), 0 10px 12px -6px rgba(0,0,0,.12);
+    }
+    .fab-visit:hover .fab-label{ max-width:150px; opacity:1; margin-left:.5rem; }
+    .fab-visit:hover{ border-radius:999px; padding:0 1.2rem 0 1rem; }
+
+    @media (max-width:768px){
+        .fab-visit{ bottom:18px; right:18px; width:50px; height:50px; }
+        .fab-visit .fab-label{ display:none; }
+        .fab-visit:hover{ border-radius:50%; padding:0; transform:none; }
+    }
+
+    /* ── LINKEDIN QR SIDE PANEL ── */
+    .side-panel-wrap{
+        position: fixed; top: 50%; right: 0; transform: translateY(-50%);
+        z-index: 45; display: flex; align-items: center;
+    }
+    .side-panel{
+        background: #4f46e5; border-radius: 12px 0 0 12px;
+        box-shadow: -6px 0 20px -4px rgba(0,0,0,.18);
+        width: 190px; margin-right: -190px;
+        transition: margin-right 1.1s cubic-bezier(0.22,1,0.36,1);
+        padding: 1.5rem 1.25rem;
+        display: flex; flex-direction: column; align-items: center; text-align: center;
+        gap: .6rem;
+    }
+    .side-panel-wrap.open .side-panel{ margin-right: 0; }
+    .side-panel-qr{
+        background: #fff; border-radius: 10px; padding: 8px;
+        width: 120px; height: 120px; display: flex; align-items: center; justify-content: center;
+    }
+    .side-panel-qr img{ width: 100%; height: 100%; display: block; }
+    .side-panel h4{ color: #fff; font-size: .82rem; font-weight: 700; letter-spacing: .01em; }
+    .side-panel p{ color: rgba(255,255,255,.75); font-size: .68rem; line-height: 1.4; }
+    .side-panel p b{ color:#fff; font-weight: 700; }
+    .side-panel a.side-panel-link{
+        display: inline-flex; align-items: center; justify-content: center;
+        background: #fff; color: #4f46e5; font-size: .75rem; font-weight: 700;
+        text-decoration: none; padding: .55rem 1.1rem; border-radius: 999px;
+        width: 100%; margin-top: .3rem;
+        transition: background .15s, transform .1s, box-shadow .15s;
+        box-shadow: 0 4px 10px -2px rgba(0,0,0,.15);
+    }
+    .side-panel a.side-panel-link:hover{ background:#eef2ff; transform: translateY(-1px); }
+
+    .side-panel-toggle{
+        background: #4f46e5; border: none; cursor: pointer;
+        width: 28px; height: 64px; border-radius: 8px 0 0 8px;
+        display: flex; align-items: center; justify-content: center;
+        box-shadow: -4px 0 14px -4px rgba(0,0,0,.18);
+        flex-shrink: 0;
+    }
+    .side-panel-toggle svg{
+        width: 16px; height: 16px; color: #fff;
+        transition: transform 1.1s cubic-bezier(0.22,1,0.36,1);
+    }
+    .side-panel-wrap.open .side-panel-toggle svg{ transform: rotate(180deg); }
+
+    @media (max-width:768px){
+        .side-panel{ width: 150px; margin-right: -150px; padding: 1.1rem .9rem; }
+        .side-panel-qr{ width: 96px; height: 96px; }
+        .side-panel-toggle{ width: 24px; height: 54px; }
+    }
+
+    /* ── PAGE BACKGROUND ── */
+    .page {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 1rem;
+        background-color: #ffffff;
+        background-image:
+            linear-gradient(rgba(0, 0, 0, 0.18) 1.5px, transparent 1.5px),
+            linear-gradient(90deg, rgba(0, 0, 0, 0.18) 1.5px, transparent 1.5px),
+            linear-gradient(135deg, #f5f7ff 0%, #ffffff 50%, #f8fafc 100%);
+        background-size: 36px 36px, 36px 36px, 100% 100%;
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* ── TRAIN BACKGROUND ── */
+    .train-background { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 5; }
+
+    .rail-line-top {
+        position: absolute; top: 32px; left: 0; width: 100%; height: 3px;
+        background: linear-gradient(90deg, transparent, rgba(99,102,241,.25), transparent);
+        box-shadow: 0 0 20px rgba(99,102,241,.18);
+        animation: railGlow 5s linear infinite;
+    }
+    .cyber-train-top {
+        position: absolute; top: 17.5px; right: -350px;
+        display: flex; align-items: center; gap: 10px;
+        animation: trainRunTopReverse 18s linear infinite;
+        filter: drop-shadow(0 0 12px rgba(99,102,241,.45)) drop-shadow(0 0 30px rgba(99,102,241,.25));
+    }
+    .rail-line {
+        position: absolute; bottom: 32px; left: 0; width: 100%; height: 3px;
+        background: linear-gradient(90deg, transparent, rgba(99,102,241,.25), transparent);
+        box-shadow: 0 0 20px rgba(99,102,241,.18);
+        animation: railGlow 5s linear infinite;
+    }
+    .cyber-train {
+        position: absolute; bottom: 17.5px; left: -350px;
+        display: flex; align-items: center; gap: 10px;
+        animation: trainRun 18s linear infinite;
+        filter: drop-shadow(0 0 12px rgba(99,102,241,.45)) drop-shadow(0 0 30px rgba(99,102,241,.25));
+    }
+
+    .train-engine {
+        width: 88px; height: 34px; border-radius: 16px 10px 10px 16px; position: relative;
+        background: linear-gradient(135deg, #4f46e5, #818cf8);
+        border: 1px solid rgba(255,255,255,.15); overflow: hidden;
+    }
+    .cyber-train-top .train-engine { border-radius: 10px 16px 16px 10px; }
+    .train-engine::before {
+        content: ''; position: absolute; width: 22px; height: 11px; border-radius: 4px;
+        top: 8px; left: 12px; background: rgba(255,255,255,.85); box-shadow: 0 0 10px rgba(255,255,255,.5);
+    }
+    .cyber-train-top .train-engine::before { left: auto; right: 12px; }
+    .train-engine::after {
+        content: ''; position: absolute; width: 14px; height: 14px; border-radius: 50%;
+        right: -4px; top: 10px; background: white;
+        box-shadow: 0 0 15px white, 0 0 40px rgba(255,255,255,.8), 0 0 80px rgba(99,102,241,.45);
+    }
+    .cyber-train-top .train-engine::after { right: auto; left: -4px; }
+    .train-coach {
+        width: 72px; height: 28px; border-radius: 999px; position: relative;
+        background: linear-gradient(90deg, rgba(79,70,229,.9), rgba(129,140,248,.8));
+        border: 1px solid rgba(255,255,255,.15); overflow: hidden;
+    }
+    .train-coach::before {
+        content: ''; position: absolute; inset: 6px 10px; border-radius: 999px;
+        background: repeating-linear-gradient(90deg, rgba(255,255,255,.78) 0 8px, transparent 8px 14px);
+    }
+
+    /* ── CARD ── */
+    .card {
+        width: 100%; max-width: 900px; background: #ffffff; border-radius: 20px;
+        box-shadow: 0 4px 6px -1px rgba(0,0,0,.04), 0 20px 60px -12px rgba(99,102,241,.12);
+        display: grid; grid-template-columns: 34% 66%; overflow: hidden;
+        min-height: 480px; border: 1px solid #e2e8f0;
+        position: relative; z-index: 10;
+        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 20px -3px rgba(0,0,0,.03), 0 35px 70px -10px rgba(79, 70, 229, 0.16);
+    }
+
+    /* ── LEFT PANEL ── */
+    .left-panel {
+        background: linear-gradient(135deg, #4f46e5 0%, #312e81 100%);
+        padding: 2.2rem 2rem; display: flex; flex-direction: column; justify-content: space-between;
+        position: relative; overflow: hidden; color: #fff;
+    }
+    .glow-orb-1 {
+        position: absolute; width: 250px; height: 250px; border-radius: 50%;
+        background: radial-gradient(circle, rgba(129,140,248,.35) 0%, rgba(99,102,241,0) 70%);
+        top: 15%; left: -10%; mix-blend-mode: plus-lighter;
+        animation: orbFloatOne 8s ease-in-out infinite alternate; pointer-events: none; z-index: 0;
+    }
+    .glow-orb-2 {
+        position: absolute; width: 300px; height: 300px; border-radius: 50%;
+        background: radial-gradient(circle, rgba(168,85,247,.3) 0%, rgba(139,92,246,0) 70%);
+        bottom: 5%; right: -20%; mix-blend-mode: plus-lighter;
+        animation: orbFloatTwo 10s ease-in-out infinite alternate; pointer-events: none; z-index: 0;
+    }
+    .brand-box {
+        background: #ffffff; padding: .75rem 1.1rem; border-radius: 12px;
+        box-shadow: 0 10px 25px -5px rgba(0,0,0,.15), 0 8px 10px -6px rgba(0,0,0,.1);
+        align-self: flex-start; position: relative; z-index: 2;
+    }
+    .brand-name { font-size: 1.1rem; font-weight: 800; color: #0f172a; letter-spacing: -.025em; }
+    .brand-tagline { font-size: .65rem; color: #475569; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; margin-top: .12rem; }
+    .brand-lockup { display: flex; align-items: center; gap: .75rem; }
+    .brand-lockup svg { width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0; box-shadow: 0 2px 12px rgba(37,99,235,.25); }
+
+    .illustration-wrap {
+        flex: 1; display: flex; align-items: center; justify-content: center;
+        position: relative; z-index: 2; padding: 1rem 0;
+        animation: smoothFloat 4s ease-in-out infinite;
+    }
+
+    .cert-id-pill{
+        position:relative; z-index:2; align-self:flex-start;
+        font-size:.65rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+        color:rgba(255,255,255,.75); background:rgba(255,255,255,.1);
+        border:1px solid rgba(255,255,255,.18); border-radius:999px; padding:.35rem .8rem;
+        margin-bottom:.9rem;
+    }
+
+    .left-bottom { position: relative; z-index: 2; }
+    .left-bottom h2 { font-size: 1.35rem; font-weight: 800; color: #ffffff; line-height: 1.3; margin-bottom: .4rem; }
+    .left-bottom p { font-size: .8rem; color: rgba(255,255,255,.7); line-height: 1.45; }
+
+    /* ── RIGHT PANEL ── */
+    .right-panel { padding: 2.5rem 2.25rem; display: flex; flex-direction: column; justify-content: center; }
+
+    .eyebrow-row{ display:flex; align-items:center; gap:.5rem; margin-bottom: 1.1rem; }
+
+    /* ── VERIFIED BADGE (upgraded) ── */
+    .verified-badge{
+        position: relative;
+        display:inline-flex; align-items:center; gap:.5rem;
+        font-size:.75rem; font-weight:800; letter-spacing:.03em; text-transform:uppercase;
+        color:#fff;
+        background: linear-gradient(120deg, #16a34a, #15803d);
+        padding:.4rem .85rem .4rem .6rem;
+        border-radius: 999px;
+        box-shadow: 0 4px 14px -3px rgba(22,163,74,.45), inset 0 1px 0 rgba(255,255,255,.25);
+        overflow: hidden;
+    }
+    .verified-badge::before{
+        content:'';
+        position:absolute; inset:0;
+        background: linear-gradient(100deg, transparent 20%, rgba(255,255,255,.35) 40%, transparent 60%);
+        background-size: 250% 100%;
+        animation: badgeSheen 3.2s ease-in-out infinite;
+    }
+    .verified-badge .badge-icon-wrap{
+        width:18px; height:18px; border-radius:50%;
+        background: rgba(255,255,255,.2);
+        display:flex; align-items:center; justify-content:center;
+        flex-shrink:0; position:relative; z-index:1;
+    }
+    .verified-badge .tick{ width:12px; height:12px; flex-shrink:0; }
+    .verified-badge span.badge-text{ position:relative; z-index:1; }
+    @keyframes badgeSheen{
+        0%{ background-position: 200% 0; }
+        60%, 100%{ background-position: -60% 0; }
+    }
+
+    .identity { display: flex; gap: 16px; align-items: center; margin-bottom: 22px; }
+    .identity h1 { font-size: 1.5rem; font-weight: 800; letter-spacing:-.03em; color:#0f172a; margin-bottom: 2px; }
+    .identity .role { font-size: .82rem; color: #64748b; font-weight:500; }
+
+    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px; }
+    .field { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 9px 14px; }
+    .field.full { grid-column: 1 / -1; }
+    .field-label { font-size: .64rem; letter-spacing: .06em; text-transform: uppercase; color: #64748b; font-weight: 700; margin-bottom: 3px; }
+    .field-value { font-size: .78rem; color:#0f172a; font-weight:500; }
+    .field-value a { color: #4f46e5; text-decoration: none; font-weight:600; }
+    .field-value a:hover{ text-decoration:underline; }
+
+    /* ── LINKEDIN PROFILE BUTTON ── */
+    .linkedin-btn{
+        display: flex; align-items: center; gap: 12px;
+        text-decoration: none;
+        background: linear-gradient(135deg, #0A66C2 0%, #0b4f96 100%);
+        border-radius: 12px;
+        padding: 11px 14px;
+        margin-bottom: 22px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 6px 16px -4px rgba(10,102,194,.4);
+        transition: transform .15s, box-shadow .15s;
+    }
+    .linkedin-btn:hover{
+        transform: translateY(-1px);
+        box-shadow: 0 10px 22px -4px rgba(10,102,194,.5);
+    }
+    .linkedin-btn::after{
+        content:'';
+        position:absolute; inset:0;
+        background: radial-gradient(140px 80px at 90% -20%, rgba(255,255,255,.25), transparent 70%);
+        pointer-events:none;
+    }
+    .linkedin-btn-icon{
+        width: 36px; height: 36px; border-radius: 9px; flex-shrink: 0;
+        background: rgba(255,255,255,.16);
+        display: flex; align-items: center; justify-content: center;
+        color: #fff; position: relative; z-index: 1;
+    }
+    .linkedin-btn-icon svg{ width: 19px; height: 19px; }
+    .linkedin-btn-text{
+        display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0;
+        position: relative; z-index: 1;
+    }
+    .linkedin-btn-label{
+        font-size: .62rem; text-transform: uppercase; letter-spacing: .07em; font-weight: 700;
+        color: rgba(255,255,255,.65);
+    }
+    .linkedin-btn-value{
+        font-size: .85rem; font-weight: 700; color: #fff;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .linkedin-btn-arrow{
+        width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+        background: rgba(255,255,255,.16);
+        display: flex; align-items: center; justify-content: center;
+        color: #fff; position: relative; z-index: 1;
+        transition: transform .15s, background .15s;
+    }
+    .linkedin-btn-arrow svg{ width: 14px; height: 14px; }
+    .linkedin-btn:hover .linkedin-btn-arrow{
+        background: rgba(255,255,255,.28);
+        transform: translate(1px,-1px);
+    }
+
+    .linkedin-btn.disabled{
+        background: linear-gradient(135deg, #94a3b8 0%, #64748b 100%);
+        pointer-events: none; cursor: default;
+        box-shadow: 0 6px 16px -4px rgba(100,116,139,.35);
+    }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+    .btn {
+        flex: 1 1 calc(50% - 5px); min-width: 0; text-align: center; padding: .78rem .75rem; border-radius: 10px;
+        font-size: .82rem; font-weight: 700; font-family: inherit;
+        text-decoration: none; cursor: pointer; border: none;
+        transition: background .15s, transform .1s, box-shadow .15s;
+        min-height: 44px; display:flex; align-items:center; justify-content:center; gap:.4rem;
+        white-space: normal; line-height: 1.2;
+    }
+    .btn svg{ width:15px; height:15px; flex-shrink:0; }
+    .btn-primary { background: #4f46e5; color: #fff; }
+    .btn-primary:hover { background: #4338ca; box-shadow: 0 4px 16px rgba(79,70,229,.3); transform: translateY(-1px); }
+    .btn-secondary { background: #f8fafc; color: #0f172a; border: 1.5px solid #e2e8f0; flex: 1 1 100%; }
+    .btn-secondary:hover { background:#eef2ff; border-color:#c7d2fe; transform: translateY(-1px); }
+
+    .contrib-trigger {
+        width: 100%; border: 1.5px solid #e2e8f0; border-radius: 10px;
+        padding: 12px 14px; font-size: .85rem; font-weight: 700; font-family: inherit;
+        display: flex; align-items: center; justify-content: space-between;
+        background: #f8fafc; color:#0f172a; cursor: pointer; margin-bottom: 18px;
+        transition: background .15s, border-color .15s;
+    }
+    .contrib-trigger:hover{ background:#eef2ff; border-color:#c7d2fe; }
+    .contrib-trigger .chev{ width:16px; height:16px; color:#64748b; flex-shrink:0; }
+
+    .modal-overlay{
+        position: fixed; inset: 0; background: rgba(15,23,42,.55);
+        display: none; align-items: center; justify-content: center;
+        padding: 1.25rem; z-index: 100;
+    }
+    .modal-overlay.open{ display: flex; }
+    .modal-box{
+        background: #fff; border-radius: 16px; max-width: 440px; width: 100%;
+        max-height: 80vh; overflow-y: auto; box-shadow: 0 25px 60px -12px rgba(0,0,0,.35);
+        padding: 1.5rem 1.5rem 1.25rem; position: relative;
+    }
+    .modal-header{ display:flex; align-items:center; justify-content:space-between; margin-bottom: 14px; }
+    .modal-header h3{ font-size: 1.05rem; font-weight: 800; color:#0f172a; letter-spacing:-.01em; }
+    .modal-close{
+        width: 30px; height: 30px; border-radius: 50%; border: none; background: #f1f5f9;
+        color: #475569; display:flex; align-items:center; justify-content:center; cursor:pointer;
+        flex-shrink:0; transition: background .15s, color .15s;
+    }
+    .modal-close:hover{ background:#e2e8f0; color:#0f172a; }
+    .modal-close svg{ width:15px; height:15px; }
+
+    .contrib-list { list-style: none; }
+    .contrib-list li {
+        padding: 9px 0; border-bottom: 1px solid #e2e8f0; font-size: .85rem; color:#334155;
+        display: flex; gap: 8px; line-height: 1.4;
+    }
+    .contrib-list li:last-child { border-bottom: none; }
+    .contrib-list li::before { content: "–"; color: #4f46e5; flex-shrink: 0; }
+
+    .flag-modal-intro{ font-size:.82rem; color:#475569; line-height:1.5; margin-bottom:16px; }
+    .flag-contact-list{ list-style:none; display:flex; flex-direction:column; gap:10px; }
+    .flag-contact-item{
+        display:flex; align-items:center; gap:12px; padding:12px 14px;
+        border:1.5px solid #e2e8f0; border-radius:10px; text-decoration:none;
+        transition: background .15s, border-color .15s, transform .1s;
+    }
+    .flag-contact-item:hover{ background:#f8fafc; border-color:#c7d2fe; transform: translateY(-1px); }
+    .flag-contact-icon{
+        width:38px; height:38px; border-radius:9px; flex-shrink:0;
+        display:flex; align-items:center; justify-content:center;
+    }
+    .flag-contact-icon.mail{ background:#eef2ff; color:#4f46e5; }
+    .flag-contact-icon.whatsapp{ background:#dcfce7; color:#16a34a; }
+    .flag-contact-icon svg{ width:19px; height:19px; }
+    .flag-contact-text{ display:flex; flex-direction:column; gap:1px; }
+    .flag-contact-label{ font-size:.68rem; text-transform:uppercase; letter-spacing:.05em; color:#94a3b8; font-weight:700; }
+    .flag-contact-value{ font-size:.85rem; color:#0f172a; font-weight:600; }
+
+    .footnote { font-size: .7rem; color: #94a3b8; padding-top: 14px; border-top: 1px solid #e2e8f0; letter-spacing:.02em; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .report-link {
+        background: none; border: none; padding: 0; font-family: inherit;
+        font-size: .7rem; color: #94a3b8; letter-spacing:.02em; cursor: pointer;
+        text-decoration: underline; text-decoration-color: transparent;
+        transition: color .15s, text-decoration-color .15s;
+    }
+    .report-link:hover { color: #b91c1c; text-decoration-color: #b91c1c; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes trainRun { 0% { transform: translateX(0); } 100% { transform: translateX(calc(100vw + 500px)); } }
+    @keyframes trainRunTopReverse { 0% { transform: translateX(0); } 100% { transform: translateX(calc(-100vw - 700px)); } }
+    @keyframes railGlow { 0% { opacity: .25; } 50% { opacity: .7; } 100% { opacity: .25; } }
+    @keyframes orbFloatOne { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(30px,25px) scale(1.1); } }
+    @keyframes orbFloatTwo { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(-40px,-30px) scale(.95); } }
+    @keyframes smoothFloat { 0% { transform: translateY(0); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0); } }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+        .page { padding: 64px 1.25rem 96px; align-items: flex-start; min-height: 100vh; }
+        .card { grid-template-columns: 1fr; min-height: auto; border-radius: 16px; margin: 0; max-width: 400px; margin: 0 auto; }
+        .card:hover { transform: none; }
+        .left-panel { padding: 1.25rem 1.35rem 1rem; min-height: 0; justify-content: center; gap: 0; }
+        .illustration-wrap { display: none; }
+        .left-bottom { display: none; }
+        .cert-id-pill{ display:none; }
+        .glow-orb-1, .glow-orb-2 { display: none; }
+        .brand-box { align-self: center; text-align: left; padding: .55rem .85rem; }
+        .brand-lockup svg{ width:28px; height:28px; }
+        .brand-name{ font-size: .95rem; }
+        .brand-tagline{ font-size: .58rem; }
+        .right-panel { padding: 1.4rem 1.25rem 1.6rem; }
+        .field-grid { grid-template-columns: 1fr; gap: 9px; }
+        .actions { flex-direction: column; flex-wrap: nowrap; }
+        .btn { width: 100%; min-width: 0; flex: 0 0 auto; }
+        .btn-secondary { flex: 0 0 auto; }
+        .identity h1{ font-size: 1.3rem; }
+        .rail-line-top { top: 14px; }
+        .cyber-train-top { top: 0px; }
+        .rail-line { bottom: 14px; }
+        .cyber-train { bottom: 0px; }
+    }
+
+    @media (max-width: 420px) {
+        .right-panel { padding: 1.25rem 1rem 1.5rem; }
+        .left-panel { padding: 1.1rem 1rem .9rem; }
+        .identity h1 { font-size: 1.15rem; }
+        .btn { font-size: .78rem; padding: .7rem .55rem; }
+        .field-grid { gap: 8px; }
+    }
+
+    @media (max-width: 768px) {
+        .glow-orb-1, .glow-orb-2 { animation: none; }
+        .illustration-wrap { animation: none; }
+        .card { transition: none; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+        .card:hover { transform: none; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+        .brand-box { box-shadow: 0 4px 10px -2px rgba(0,0,0,.12); }
+        .verified-badge::before{ animation: none; }
+    }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+    <div class="train-background">
+        <div class="rail-line-top"></div>
+        <div class="cyber-train-top">
+            <div class="train-engine"></div>
+            <div class="train-coach"></div>
+            <div class="train-coach"></div>
+            <div class="train-coach"></div>
+        </div>
+        <div class="rail-line"></div>
+        <div class="cyber-train">
+            <div class="train-coach"></div>
+            <div class="train-coach"></div>
+            <div class="train-coach"></div>
+            <div class="train-engine"></div>
+        </div>
+    </div>
+
+    <div class="card">
+
+        <!-- LEFT PANEL -->
+        <div class="left-panel">
+            <div class="glow-orb-1"></div>
+            <div class="glow-orb-2"></div>
+
+            <div class="brand-box">
+                <div class="brand-lockup">
+                    <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="64" height="64" rx="16" fill="#2563eb"/>
+                        <path d="M18 46V18h15c3.5 0 6.2.9 8 2.7 1.8 1.7 2.7 3.8 2.7 6.3 0 1.7-.5 3.2-1.5 4.4-.9 1.1-2 1.8-3.2 2.2 1.7.3 3 1.2 4 2.5 1 1.3 1.5 2.9 1.5 4.8 0 2.9-1 5.1-3 6.7-2 1.6-4.8 2.4-8.5 2.4H18zm6.2-17h8.3c1.9 0 3.3-.5 4.2-1.3.9-.8 1.4-1.9 1.4-3.2 0-1.4-.5-2.5-1.4-3.2-.9-.8-2.3-1.2-4.1-1.2h-8.4v8.9zm0 12h9.2c2 0 3.5-.5 4.5-1.5 1-.9 1.5-2.2 1.5-3.7s-.5-2.8-1.5-3.7c-1-1-2.5-1.4-4.5-1.4h-9.2v10.3z" fill="white"/>
+                    </svg>
+                    <div>
+                        <div class="brand-name">bputnotes.in</div>
+                        <div class="brand-tagline">Certificate Verification</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="illustration-wrap">
+                <svg viewBox="0 0 320 280" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:240px;">
+                    <rect x="70" y="40" width="180" height="200" rx="14" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.25)" stroke-width="2"/>
+                    <circle cx="160" cy="110" r="34" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+                    <path d="M146 110 L157 121 L177 97" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <rect x="100" y="164" width="120" height="6" rx="3" fill="rgba(255,255,255,0.5)"/>
+                    <rect x="112" y="180" width="96" height="4" rx="2" fill="rgba(255,255,255,0.3)"/>
+                    <rect x="124" y="192" width="72" height="4" rx="2" fill="rgba(255,255,255,0.3)"/>
+                    <path d="M140 240 L160 258 L180 240" stroke="rgba(255,255,255,0.35)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="235" cy="60" r="4" fill="rgba(255,255,255,0.5)"/>
+                    <circle cx="80" cy="200" r="4" fill="rgba(255,255,255,0.4)"/>
+                    <circle cx="250" cy="180" r="3" fill="rgba(255,255,255,0.5)"/>
+                </svg>
+            </div>
+
+            <div class="left-bottom">
+                <h2>An authentic record,<br>confirmed and traceable.</h2>
+                <p>This page verifies an internship issued by bputnotes.in, a free academic content platform for college students.</p>
+            </div>
+        </div>
+
+        <!-- RIGHT PANEL -->
+        <div class="right-panel">
+
+            <div class="eyebrow-row">
+                <span class="verified-badge">
+                    <span class="badge-icon-wrap">
+                        <svg class="tick" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6 12.5l4 4L18 8" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                    <span class="badge-text">Verified Record</span>
+                </span>
+            </div>
+
+            <div class="identity">
+                <div>
+                    <h1>Sanskruti Ram</h1>
+                    <div class="role">Content Intern</div>
+                </div>
+            </div>
+
+            <div class="field-grid">
+                <div class="field">
+                    <div class="field-label">Intern ID</div>
+                    <div class="field-value">CNT-INTERN-160626-003</div>
+                </div>
+                <div class="field">
+                    <div class="field-label">Period</div>
+                    <div class="field-value">22 June 2026 – 19 July 2026</div>
+                </div>
+                <div class="field">
+                    <div class="field-label">College</div>
+                    <div class="field-value">Government College of Engineering, Keonjhar</div>
+                </div>
+                <div class="field">
+                    <div class="field-label">Department</div>
+                    <div class="field-value">Electrical Engineering</div>
+                </div>
+            </div>
+
+            <a class="linkedin-btn" href="https://www.linkedin.com/in/sanskruti-ram-b01962416/" target="_blank" rel="noopener">
+                <span class="linkedin-btn-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.45-2.14 2.94v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.11 20.45H3.56V9h3.55v11.45z"/></svg>
+                </span>
+                <span class="linkedin-btn-text">
+                    <span class="linkedin-btn-label">LinkedIn</span>
+                    <span class="linkedin-btn-value">View Profile</span>
+                </span>
+                <span class="linkedin-btn-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+                </span>
+            </a>
+
+            <div class="actions">
+                <a class="btn btn-primary" href="sanskruti-ram-certificate.pdf" download>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Certificate
+                </a>
+                <a class="btn btn-primary" href="sanskruti-ram-recommendation.pdf" download>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Recommendation Letter
+                </a>
+                <button class="btn btn-secondary" onclick="shareRecord()">Share</button>
+            </div>
+
+            <button type="button" class="contrib-trigger" onclick="openContribModal()">
+                Contribution Summary
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+
+            <div class="footnote">
+                <span>Issued 21 July 2026 &middot; bputnotes.in</span>
+                <button type="button" class="report-link" onclick="openFlagModal()">Report an issue</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="contrib-modal" onclick="if(event.target===this) closeContribModal()">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3>Contribution Summary</h3>
+            <button type="button" class="modal-close" onclick="closeContribModal()" aria-label="Close">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <ul class="contrib-list">
+            <li>Engineered AI-assisted content workflows that accelerated production without compromising academic rigor</li>
+            <li>Delivered polished, publication-ready material through meticulous LaTeX formatting</li>
+            <li>Curated and organized previous years' examination papers into an accessible, well-structured archive</li>
+            <li>Maintained and strengthened the digital library, ensuring consistent accuracy and reliability across resources</li>
+            <li>Demonstrated sharp initiative and genuine academic insight, consistently anticipating what students actually need</li>
+        </ul>
+    </div>
+</div>
+
+<div class="modal-overlay" id="flag-modal" onclick="if(event.target===this) closeFlagModal()">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3>Flag an Issue</h3>
+            <button type="button" class="modal-close" onclick="closeFlagModal()" aria-label="Close">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <p class="flag-modal-intro">If you'd like to raise a concern or complaint about this intern or this record, please reach out to us using either option below.</p>
+        <ul class="flag-contact-list">
+            <li>
+                <a class="flag-contact-item" href="mailto:community@bputnotes.in">
+                    <span class="flag-contact-icon mail">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
+                    </span>
+                    <span class="flag-contact-text">
+                        <span class="flag-contact-label">Email</span>
+                        <span class="flag-contact-value">community@bputnotes.in</span>
+                    </span>
+                </a>
+            </li>
+            <li>
+                <a class="flag-contact-item" href="https://wa.me/918249185682" target="_blank" rel="noopener">
+                    <span class="flag-contact-icon whatsapp">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.6-.8-1.9-.9-.3-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.1.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.2-.4.1-.2 0-.3 0-.5s-.6-1.5-.9-2.1c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.3 0 1.4 1 2.7 1.1 2.9.1.2 2 3 4.8 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.6-.7 1.9-1.3.2-.6.2-1.1.2-1.3-.1-.1-.3-.2-.6-.3z"/><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.5A10 10 0 1012 2zm0 18.3a8.3 8.3 0 01-4.2-1.2l-.3-.2-3 .9.9-2.9-.2-.3A8.3 8.3 0 1112 20.3z"/></svg>
+                    </span>
+                    <span class="flag-contact-text">
+                        <span class="flag-contact-label">WhatsApp</span>
+                        <span class="flag-contact-value">+91 82491 85682</span>
+                    </span>
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<a class="fab-visit" href="https://bputnotes.in" target="_blank" rel="noopener" aria-label="Visit bputnotes.in">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/>
+        <polyline points="15 3 21 3 21 9"/>
+        <line x1="10" y1="14" x2="21" y2="3"/>
+    </svg>
+    <span class="fab-label">Visit bputnotes.in</span>
+</a>
+
+<div class="side-panel-wrap" id="linkedin-panel">
+    <button type="button" class="side-panel-toggle" onclick="toggleLinkedinPanel()" aria-label="Toggle LinkedIn panel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <div class="side-panel">
+        <div class="side-panel-qr">
+            <img src="data:image/png;base64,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" alt="QR code to bputnotes.in LinkedIn page">
+        </div>
+        <p>Scan the QR or click below to <b>follow us on LinkedIn</b></p>
+        <a class="side-panel-link" href="https://www.linkedin.com/company/bputnotes-in/" target="_blank" rel="noopener">Visit LinkedIn</a>
+    </div>
+</div>
+
+<script>
+function openContribModal(){
+    document.getElementById('contrib-modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+function closeContribModal(){
+    document.getElementById('contrib-modal').classList.remove('open');
+    document.body.style.overflow = '';
+}
+function openFlagModal(){
+    document.getElementById('flag-modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+function closeFlagModal(){
+    document.getElementById('flag-modal').classList.remove('open');
+    document.body.style.overflow = '';
+}
+document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+        closeContribModal();
+        closeFlagModal();
+    }
+});
+
+/* Auto-peek the LinkedIn panel shortly after load, then slide it back */
+let linkedinAutoCloseTimer = null;
+function toggleLinkedinPanel(){
+    if(linkedinAutoCloseTimer){ clearTimeout(linkedinAutoCloseTimer); linkedinAutoCloseTimer = null; }
+    document.getElementById('linkedin-panel').classList.toggle('open');
+}
+(function(){
+    const panel = document.getElementById('linkedin-panel');
+    if(!panel) return;
+    setTimeout(function(){
+        panel.classList.add('open');
+        linkedinAutoCloseTimer = setTimeout(function(){
+            panel.classList.remove('open');
+            linkedinAutoCloseTimer = null;
+        }, 3800);
+    }, 900);
+})();
+
+function shareRecord(){
+    const shareData = {
+        title: "Sanskruti Ram — Verified Internship at bputnotes.in",
+        text: "Internship record verified by bputnotes.in",
+        url: window.location.href
+    };
+    if(navigator.share){
+        navigator.share(shareData).catch(()=>{});
+    } else {
+        navigator.clipboard.writeText(window.location.href);
+        alert("Link copied to clipboard");
+    }
+}
+</script>
+
+</body>
+</html>
