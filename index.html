@@ -6,7 +6,7 @@
 <title>Certificate Verification — bputnotes.in</title>
 
 <meta property="og:title" content="Certificate Verification — bputnotes.in">
-<meta property="og:description" content="Enter your certificate number to verify an internship record issued by bputnotes.in.">
+<meta property="og:description" content="Verify an employee or intern record issued by bputnotes.in.">
 <meta property="og:type" content="website">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,6 +24,7 @@
     .page {
         min-height: 100vh;
         display: flex;
+        flex-direction: column;
         align-items: center;
         justify-content: center;
         padding: 2rem 1rem;
@@ -37,7 +38,7 @@
         overflow: hidden;
     }
 
-    /* ── TRAIN BACKGROUND (same as verification pages) ── */
+    /* ── TRAIN BACKGROUND ── */
     .train-background { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 5; }
     .rail-line-top {
         position: absolute; top: 32px; left: 0; width: 100%; height: 3px;
@@ -93,6 +94,48 @@
     @keyframes trainRunTopReverse { 0% { transform: translateX(0); } 100% { transform: translateX(calc(-100vw - 700px)); } }
     @keyframes railGlow { 0% { opacity: .25; } 50% { opacity: .7; } 100% { opacity: .25; } }
 
+    /* ── MODE TOGGLE ── */
+    .mode-toggle-wrap{
+        position: relative; z-index: 10;
+        width: 100%; max-width: 440px;
+        margin-bottom: 18px;
+    }
+    .mode-toggle{
+        position: relative;
+        display: flex;
+        background: #ffffff;
+        border: 1.5px solid #c7cdf0;
+        border-radius: 999px;
+        padding: 5px;
+        box-shadow: 0 4px 14px rgba(79,70,229,.1), inset 0 1px 3px rgba(15,23,42,.04);
+    }
+    .mode-slider{
+        position: absolute;
+        top: 5px; left: 5px;
+        width: calc(50% - 5px);
+        height: calc(100% - 10px);
+        background: linear-gradient(135deg, #4f46e5 0%, #312e81 100%);
+        border-radius: 999px;
+        box-shadow: 0 3px 10px rgba(79,70,229,.35);
+        transition: transform .28s cubic-bezier(.4,0,.2,1);
+        z-index: 0;
+    }
+    .mode-toggle[data-active="intern"] .mode-slider{ transform: translateX(100%); }
+    .mode-btn{
+        position: relative; z-index: 1;
+        flex: 1 1 0;
+        border: none; background: transparent; cursor: pointer;
+        font-family: inherit; font-size: .86rem; font-weight: 700;
+        padding: .68rem .5rem;
+        color: #4338ca;
+        border-radius: 999px;
+        transition: color .2s;
+        -webkit-tap-highlight-color: transparent;
+        min-height: 44px;
+    }
+    .mode-btn.active{ color: #ffffff; }
+    .mode-btn:focus-visible{ outline: 2px solid #4f46e5; outline-offset: 2px; }
+
     /* ── CARD ── */
     .card {
         width: 100%; max-width: 440px; background: #ffffff; border-radius: 20px;
@@ -122,10 +165,16 @@
     @keyframes orbFloatOne { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(30px,25px) scale(1.1); } }
     @keyframes orbFloatTwo { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(-40px,-30px) scale(.95); } }
 
-    .brand-lockup { display: flex; align-items: center; gap: .65rem; position: relative; z-index: 2; margin-bottom: 1.1rem; }
+    .brand-lockup {
+        display: flex; align-items: center; gap: .65rem; position: relative; z-index: 2; margin-bottom: 1.1rem;
+        background: #ffffff;
+        border-radius: 14px;
+        padding: .65rem 1.1rem .65rem .65rem;
+        box-shadow: 0 6px 18px rgba(15,23,42,.14), 0 1px 2px rgba(15,23,42,.06);
+    }
     .brand-lockup svg { width: 34px; height: 34px; border-radius: 8px; flex-shrink: 0; box-shadow: 0 2px 12px rgba(37,99,235,.25); }
-    .brand-name { font-size: 1.05rem; font-weight: 800; color: #fff; letter-spacing: -.02em; }
-    .brand-tagline { font-size: .62rem; color: rgba(255,255,255,.7); font-weight: 600; text-transform: uppercase; letter-spacing: .1em; margin-top: .1rem; }
+    .brand-name { font-size: 1.05rem; font-weight: 800; color: #0f172a; letter-spacing: -.02em; }
+    .brand-tagline { font-size: .62rem; color: #64748b; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; margin-top: .1rem; }
 
     .card-top h1{
         position: relative; z-index: 2;
@@ -171,6 +220,7 @@
         background: #4f46e5; color: #fff; border: none; cursor: pointer;
         display: flex; align-items: center; justify-content: center; gap: .5rem;
         transition: background .15s, transform .1s, box-shadow .15s;
+        min-height: 46px;
     }
     .verify-btn:hover{ background: #4338ca; box-shadow: 0 4px 16px rgba(79,70,229,.3); transform: translateY(-1px); }
     .verify-btn:active{ transform: translateY(0); }
@@ -178,13 +228,17 @@
     .verify-btn.loading{ pointer-events: none; opacity: .85; }
 
     .error-msg{
-        display: none; align-items: center; gap: 8px;
+        display: none; align-items: flex-start; gap: 8px;
         margin-top: 10px; font-size: .78rem; color: #b91c1c;
         background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px;
         padding: 9px 12px; line-height: 1.4;
     }
     .error-msg.show{ display: flex; }
-    .error-msg svg{ width: 15px; height: 15px; flex-shrink: 0; }
+    .error-msg svg{ width: 15px; height: 15px; flex-shrink: 0; margin-top: 1px; }
+
+    .error-msg.info{
+        color: #3730a3; background: #eef0fb; border-color: #d6dafc;
+    }
 
     .helper-note{
         margin-top: 18px; font-size: .74rem; color: #94a3b8; line-height: 1.5; text-align: center;
@@ -194,6 +248,7 @@
 
     @media (max-width: 480px){
         .page{ padding: 60px 1.1rem; align-items: flex-start; }
+        .mode-toggle-wrap{ max-width: 380px; margin: 0 auto 16px; }
         .card{ max-width: 380px; margin: 0 auto; }
         .card-top{ padding: 1.8rem 1.5rem 2.2rem; }
         .card-body{ padding: 1.6rem 1.5rem 1.8rem; }
@@ -221,6 +276,14 @@
         </div>
     </div>
 
+    <div class="mode-toggle-wrap">
+        <div class="mode-toggle" id="mode-toggle" data-active="intern">
+            <span class="mode-slider" aria-hidden="true"></span>
+            <button type="button" class="mode-btn" id="btn-employee" data-mode="employee" role="tab" aria-selected="false">Employee</button>
+            <button type="button" class="mode-btn active" id="btn-intern" data-mode="intern" role="tab" aria-selected="true">Intern</button>
+        </div>
+    </div>
+
     <div class="card">
         <div class="card-top">
             <div class="glow-orb-1"></div>
@@ -244,25 +307,25 @@
                 </svg>
             </div>
 
-            <h1>Verify an Internship Record</h1>
-            <p>Enter the certificate number printed on the document to view and confirm its authenticity.</p>
+            <h1 id="card-title">Verify an Internship Record</h1>
+            <p id="card-desc">Enter the certificate number printed on the document to view and confirm its authenticity.</p>
         </div>
 
         <div class="card-body">
             <form id="verify-form" novalidate>
-                <label class="field-label" for="cert-number">Certificate Number</label>
+                <label class="field-label" for="cert-number" id="field-label">Certificate Number</label>
                 <input
                     type="text"
                     id="cert-number"
                     class="cert-input"
-                    placeholder="e.g. BPN-INT-2026-01"
+                    placeholder="e.g. CNTINT-LTR-260021"
                     autocomplete="off"
                     autocapitalize="characters"
                     spellcheck="false"
                 >
                 <button type="submit" class="verify-btn" id="verify-btn">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                    Verify Certificate
+                    <span id="verify-btn-text">Verify Certificate</span>
                 </button>
                 <div class="error-msg" id="error-msg">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
@@ -270,7 +333,7 @@
                 </div>
             </form>
 
-            <p class="helper-note">
+            <p class="helper-note" id="helper-note">
                 Believe this is a mistake, or don't have your certificate number handy?
                 <a href="mailto:community@bputnotes.in">Contact us</a>.
             </p>
@@ -280,7 +343,7 @@
 
 <script>
 /*
- * ── CERTIFICATE REGISTRY ──
+ * ── INTERN CERTIFICATE REGISTRY ──
  * Add one line per intern: "CERTIFICATE NUMBER": "target-page.html"
  * Certificate numbers are matched case-insensitively and with spaces trimmed.
  * NOTE: this is a static lookup, not server-side auth — anyone viewing this
@@ -297,8 +360,62 @@ const registry = {
 const form = document.getElementById('verify-form');
 const input = document.getElementById('cert-number');
 const btn = document.getElementById('verify-btn');
+const btnText = document.getElementById('verify-btn-text');
 const errorMsg = document.getElementById('error-msg');
 const errorText = document.getElementById('error-text');
+
+const toggle = document.getElementById('mode-toggle');
+const btnEmployee = document.getElementById('btn-employee');
+const btnIntern = document.getElementById('btn-intern');
+const cardTitle = document.getElementById('card-title');
+const cardDesc = document.getElementById('card-desc');
+const fieldLabel = document.getElementById('field-label');
+
+let mode = 'intern'; // default matches existing behaviour
+
+const modeCopy = {
+    employee: {
+        title: 'Verify an Employee Record',
+        desc: 'Enter the employee ID printed on the document to view and confirm its authenticity.',
+        label: 'Employee ID Number',
+        placeholder: 'e.g. BPN-EMP-2026-01',
+        btnText: 'Verify Employee ID'
+    },
+    intern: {
+        title: 'Verify an Internship Record',
+        desc: 'Enter the certificate number printed on the document to view and confirm its authenticity.',
+        label: 'Certificate Number',
+        placeholder: 'e.g. CNTINT-LTR-260021',
+        btnText: 'Verify Certificate'
+    }
+};
+
+function setMode(newMode){
+    mode = newMode;
+    toggle.setAttribute('data-active', mode);
+
+    btnEmployee.classList.toggle('active', mode === 'employee');
+    btnIntern.classList.toggle('active', mode === 'intern');
+    btnEmployee.setAttribute('aria-selected', mode === 'employee' ? 'true' : 'false');
+    btnIntern.setAttribute('aria-selected', mode === 'intern' ? 'true' : 'false');
+
+    const copy = modeCopy[mode];
+    cardTitle.textContent = copy.title;
+    cardDesc.textContent = copy.desc;
+    fieldLabel.textContent = copy.label;
+    input.placeholder = copy.placeholder;
+    btnText.textContent = copy.btnText;
+
+    // reset form state when switching modes
+    input.value = '';
+    input.classList.remove('error');
+    errorMsg.classList.remove('show');
+    errorMsg.classList.remove('info');
+    resetButton();
+}
+
+btnEmployee.addEventListener('click', () => setMode('employee'));
+btnIntern.addEventListener('click', () => setMode('intern'));
 
 function normalize(str){
     return str.trim().toUpperCase().replace(/\s+/g, ' ');
@@ -310,27 +427,41 @@ Object.keys(registry).forEach(key => {
     normalizedRegistry[normalize(key)] = registry[key];
 });
 
+function resetButton(){
+    btn.classList.remove('loading');
+    btnText.textContent = modeCopy[mode].btnText;
+}
+
 form.addEventListener('submit', function(e){
     e.preventDefault();
     const raw = input.value;
     const key = normalize(raw);
 
     if(!key){
-        showError('Please enter your certificate number.');
+        showMessage(
+            mode === 'employee' ? 'Please enter your employee ID number.' : 'Please enter your certificate number.',
+            'error'
+        );
         return;
     }
 
+    if(mode === 'employee'){
+        // Employee verification isn't live yet — surface a clear, honest status.
+        showMessage('This feature is under construction. Employee verification will be available soon — please check back later.', 'info');
+        return;
+    }
+
+    // ── Intern flow: unchanged ──
     const target = normalizedRegistry[key];
 
     if(target){
         btn.classList.add('loading');
-        btn.innerHTML = 'Redirecting…';
+        btnText.textContent = 'Redirecting…';
         errorMsg.classList.remove('show');
+        errorMsg.classList.remove('info');
         input.classList.remove('error');
 
         // Soft-lock flag: lets the destination page confirm it was reached via this gate.
-        // Remove this line (and the matching check on the destination page) if you'd
-        // rather have plain, ungated direct links to each intern's page.
         try {
             sessionStorage.setItem('bpn_verified_' + key, Date.now().toString());
         } catch(err) { /* sessionStorage unavailable, proceed anyway */ }
@@ -339,20 +470,27 @@ form.addEventListener('submit', function(e){
             window.location.href = target;
         }, 350);
     } else {
-        showError("We couldn't find a record with that certificate number. Please check and try again.");
+        showMessage("We couldn't find a record with that certificate number. Please check and try again.", 'error');
     }
 });
 
 input.addEventListener('input', function(){
     input.classList.remove('error');
     errorMsg.classList.remove('show');
+    errorMsg.classList.remove('info');
 });
 
-function showError(msg){
+function showMessage(msg, type){
     errorText.textContent = msg;
     errorMsg.classList.add('show');
-    input.classList.add('error');
-    input.focus();
+    if(type === 'info'){
+        errorMsg.classList.add('info');
+        input.classList.remove('error');
+    } else {
+        errorMsg.classList.remove('info');
+        input.classList.add('error');
+        input.focus();
+    }
 }
 </script>
 
